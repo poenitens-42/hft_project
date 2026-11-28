@@ -180,11 +180,3 @@ indistinguishable here. The 174k msg/s figure is the sender's rate, not a receiv
 - Wired NIC: Realtek RTL8111 (`r8169`); WiFi: MediaTek MT7921 (`mt7921e`)
 - Userspace: C++17, libbpf, libxdp. Compilers: Clang 18 (BPF target), GCC 13
 
-## Roadmap
-
-1. Fair comparison: `XDP_DROP` option for Path 1, AF_XDP max-rate run
-2. Try native mode (`-n`) on the veth pair, which has native XDP in its driver; still no zero-copy
-3. MoldUDP64 / ITCH 5.0 framing, several messages per packet, sequence-gap detection
-4. Hand-off to the order book project: fixed message struct and a single-producer single-consumer ring
-5. Multi-queue AF_XDP and zero-copy on a NIC with native support; DPDK receiver for comparison
-6. Automated tests (malformed, fragmented and IP-options packets)
